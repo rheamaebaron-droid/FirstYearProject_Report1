@@ -25,46 +25,27 @@ namespace HelloWorld
                 if (input == "1")
                 {
                     Console.WriteLine("Insertion Sort");
-
-                    Console.Write("Enter unsorted numbers: ");
-                    string inputNumbers = Console.ReadLine();
-                    int[] numbers = new int[inputNumbers.Length];
-
-                    for (int k = 0; k < inputNumbers.Length; k++)
-                    {
-                        numbers[k] = int.Parse(inputNumbers[k].ToString());
-                    }
+                    int[] numbers = GetNumbers();
 
                     for (int x = 1; x < numbers.Length; x++)
                     {
-                        int temp = numbers[x];
+                        int key = numbers[x];
                         int j = x - 1;
 
-                        while (j >= 0 && numbers[j] > temp)
+                        while (j >= 0 && numbers[j] > key)
                         {
                             numbers[j + 1] = numbers[j];
                             j--;
                         }
-
-                        numbers[j + 1] = temp;
+                        numbers[j + 1] = key;
                     }
 
-                    Console.Write("Sorted numbers: ");
-                    foreach (int num in numbers)
-                        Console.Write(num + " ");
+                    Display(numbers);
                 }
                 else if (input == "2")
                 {
                     Console.WriteLine("Bubble Sort");
-
-                    Console.Write("Enter unsorted numbers: ");
-                    string inputNumbers = Console.ReadLine();
-                    int[] numbers = new int[inputNumbers.Length];
-
-                    for (int k = 0; k < inputNumbers.Length; k++)
-                    {
-                        numbers[k] = int.Parse(inputNumbers[k].ToString());
-                    }
+                    int[] numbers = GetNumbers();
 
                     for (int x = 0; x < numbers.Length - 1; x++)
                     {
@@ -79,22 +60,12 @@ namespace HelloWorld
                         }
                     }
 
-                    Console.Write("Sorted numbers: ");
-                    foreach (int num in numbers)
-                        Console.Write(num + " ");
+                    Display(numbers);
                 }
                 else if (input == "3")
                 {
                     Console.WriteLine("Selection Sort");
-
-                    Console.Write("Enter unsorted numbers: ");
-                    string inputNumbers = Console.ReadLine();
-                    int[] numbers = new int[inputNumbers.Length];
-
-                    for (int k = 0; k < inputNumbers.Length; k++)
-                    {
-                        numbers[k] = int.Parse(inputNumbers[k].ToString());
-                    }
+                    int[] numbers = GetNumbers();
 
                     for (int x = 0; x < numbers.Length - 1; x++)
                     {
@@ -111,9 +82,7 @@ namespace HelloWorld
                         numbers[x] = temp;
                     }
 
-                    Console.Write("Sorted numbers: ");
-                    foreach (int num in numbers)
-                        Console.Write(num + " ");
+                    Display(numbers);
                 }
                 else if (input == "4")
                 {
@@ -126,8 +95,39 @@ namespace HelloWorld
                     i--;
                 }
 
-                Console.WriteLine("\n");
+                Console.WriteLine(); 
             }
+        }
+
+        static int[] GetNumbers()
+        {
+            int[] numbers = new int[10];
+
+            for (int x = 0; x < numbers.Length; x++)
+            {
+                try
+                {
+                    Console.Write($"Enter number {x + 1}: ");
+                    int number = Convert.ToInt32(Console.ReadLine());
+                    numbers[x] = number;
+                }
+                catch
+                {
+                    Console.WriteLine("Invalid Input!");
+                    x--;
+                }
+            }
+
+            return numbers;
+        }
+
+        static void Display(int[] numbers)
+        {
+            Console.Write("Sorted numbers: ");
+            foreach (int num in numbers)
+                Console.Write(num + " ");
+            Console.WriteLine();
         }
     }
 }
+
